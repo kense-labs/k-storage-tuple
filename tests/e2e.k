@@ -12,5 +12,8 @@ fn main() {
     let bad = storage_tuple::encode_tuple(vals[..], 3, 0, 4, small);
     assert(!bad.ok && bad.rc == 2 && small.len == 0);
     assert(storage_tuple::tuple_diagnostic(bad.rc) == "tuple buffer capacity exceeded");
+    // edge coverage
+    let inv = storage_tuple::encode_tuple(vals[..], 0, 0, 16, small);
+    assert(!inv.ok && inv.rc == 1 && storage_tuple::tuple_diagnostic(inv.rc) == "invalid column count");
     print("E2E OK");
 }
