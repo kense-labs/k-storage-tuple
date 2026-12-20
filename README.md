@@ -1,6 +1,6 @@
 # k-storage-tuple
 
-K0670 · 记录布局 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0670 · 记录布局 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 行记录二进制元组编码器，按 [列数][NULL位图][非空小端16位字段] 编码，空字段不占负载字节且拒绝超容量输出。
 
@@ -11,7 +11,7 @@ K0670 · 记录布局 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import storage_tuple;`：
 
 ```sh
-k add kense-labs/k-storage-tuple --version "^0.1.0"
+k add kense-labs/k-storage-tuple --version "^0.1.1"
 k lock
 k audit
 ```
