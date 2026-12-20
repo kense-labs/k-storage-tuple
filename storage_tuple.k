@@ -1,7 +1,7 @@
 namespace storage_tuple;
 
 import std;
-import .internal.core;
+import .internal.storage_tuple_core;
 
 struct EncodeResult {
     ok:            bool = false,
@@ -20,7 +20,7 @@ fn encode_tuple(vals: const i64[:], ncols: i64, null_mask: i64, cap: i64, out: u
     if ncols <= 0 || ncols > 8 || ncols > vals.len {
         return EncodeResult { ok: false, rc: 1, bytes_written: 0, non_null_cols: 0 };
     }
-    let need = core::encoded_size(ncols, null_mask);
+    let need = storage_tuple_core::encoded_size(ncols, null_mask);
     if need > cap {
         return EncodeResult { ok: false, rc: 2, bytes_written: 0, non_null_cols: 0 };
     }

@@ -1,4 +1,4 @@
-namespace core;
+namespace storage_tuple_core;
 
 import std;
 
