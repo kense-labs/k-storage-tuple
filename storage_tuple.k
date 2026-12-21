@@ -10,13 +10,13 @@ struct EncodeResult {
     non_null_cols: i64  = 0,
 }
 
-fn tuple_diagnostic(rc: i64) -> const u8[:] {
+inline fn tuple_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid column count"; }
     return "tuple buffer capacity exceeded";
 }
 
-fn encode_tuple(vals: const i64[:], ncols: i64, null_mask: i64, cap: i64, out: u8[>..]&) -> EncodeResult {
+inline fn encode_tuple(vals: const i64[:], ncols: i64, null_mask: i64, cap: i64, out: u8[>..]&) -> EncodeResult {
     if ncols <= 0 || ncols > 8 || ncols > vals.len {
         return EncodeResult { ok: false, rc: 1, bytes_written: 0, non_null_cols: 0 };
     }
